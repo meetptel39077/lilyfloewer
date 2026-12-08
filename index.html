@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Oriental Lily 🌸</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #08070c;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, serif;
+    color: white;
+    overflow: hidden;
+}
+
+.container {
+    width: 95%;
+    max-width: 1050px;
+    min-height: 570px;
+    border: 1px solid #55404f;
+    background: #0c0910;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    padding: 25px;
+    position: relative;
+    box-shadow: 0 0 40px #000;
+}
+
+.info {
+    padding: 35px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 2;
+}
+
+.tag {
+    color: #e58bb9;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 35px;
+}
+
+h1 {
+    font-size: 37px;
+    font-weight: normal;
+    line-height: 1.2;
+    letter-spacing: 2px;
+}
+
+.line {
+    width: 110px;
+    height: 3px;
+    background: #dc78a6;
+    margin: 18px 0;
+}
+
+.description {
+    color: #a89aa7;
+    font-size: 14px;
+    line-height: 1.9;
+    font-style: italic;
+    max-width: 280px;
+}
+
+.details {
+    color: #bd8da8;
+    font-size: 10px;
+    letter-spacing: 2px;
+    line-height: 2;
+    margin-top: 65px;
+}
+
+.flower-box {
+    min-height: 510px;
+    border: 1px solid #725267;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(ellipse at 50% 40%, #37212f 0%, #140e18 45%, #08070c 80%);
+}
+
+.flower-box::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid #382536;
+    pointer-events: none;
+}
+
+svg {
+    width: 100%;
+    height: 100%;
+    max-height: 510px;
+    overflow: visible;
+}
+
+.flower {
+    transform-origin: 250px 460px;
+    animation: sway 5s ease-in-out infinite;
+}
+
+@keyframes sway {
+    0%,100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+}
+
+.petal {
+    fill: url(#petalGradient);
+    stroke: #f5d7e7;
+    stroke-width: 1.5;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: petalMove 4s ease-in-out infinite alternate;
+}
+
+.p1 { animation-delay: 0s; }
+.p2 { animation-delay: .4s; }
+.p3 { animation-delay: .8s; }
+.p4 { animation-delay: 1.2s; }
+.p5 { animation-delay: .6s; }
+.p6 { animation-delay: 1s; }
+
+@keyframes petalMove {
+    from { transform: rotate(-2deg) scale(0.97); }
+    to { transform: rotate(2deg) scale(1.03); }
+}
+
+.leaf {
+    fill: url(#leafGradient);
+    stroke: #477d46;
+    stroke-width: 1;
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    animation: leafWind 3s ease-in-out infinite alternate;
+}
+
+.leaf2 { animation-delay: 1s; }
+.leaf3 { animation-delay: .5s; }
+
+@keyframes leafWind {
+    from { transform: rotate(-5deg); }
+    to { transform: rotate(6deg); }
+}
+
+.stamen {
+    stroke: #d8c071;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.pollen {
+    fill: #d7a64f;
+}
+
+.center {
+    fill: #d66b9d;
+    stroke: #ffe1ed;
+    stroke-width: 1;
+}
+
+.spot {
+    fill: #a7376d;
+}
+
+.sparkle {
+    fill: #f9d6e8;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .1; }
+    to { opacity: 1; }
+}
+
+button {
+    margin-top: 30px;
+    padding: 13px 25px;
+    width: fit-content;
+    border: 1px solid #db80ad;
+    color: #f5c3db;
+    background: transparent;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+button:hover {
+    background: #9f3866;
+    box-shadow: 0 0 20px #d65c99;
+}
+
+.paused * {
+    animation-play-state: paused !important;
+}
+
+@media(max-width:700px) {
+    body {
+        overflow-y: auto;
+        padding: 15px 0;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .info {
+        padding: 25px 15px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .flower-box {
+        min-height: 380px;
+    }
+
+    .details {
+        margin-top: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+
+    <div class="info">
+
+        <div class="tag">✦ 03 // BOTANICAL 3D</div>
+
+        <h1>
+            LILIUM<br>
+            ORIENTALIS
+        </h1>
+
+        <div class="line"></div>
+
+        <p class="description">
+            A beautiful Oriental lily,
+            blooming gracefully with
+            delicate petals, dancing
+            leaves and natural movement.
+        </p>
+
+        <div class="details">
+            BOTANICAL ART // LILY<br>
+            PETALS // NATURAL MOTION<br>
+            LIVE ANIMATION // SVG
+        </div>
+
+        <button onclick="toggleAnimation()" id="toggle">
+            ❚❚ PAUSE ANIMATION
+        </button>
+
+    </div>
+
+    <div class="flower-box">
+
+        <svg viewBox="0 0 500 550"
+             xmlns="http://www.w3.org/2000/svg">
+
+            <defs>
+
+                <radialGradient id="petalGradient"
+                    cx="50%" cy="35%" r="70%">
+                    <stop offset="0%" stop-color="#fff9fc"/>
+                    <stop offset="40%" stop-color="#f8ddeb"/>
+                    <stop offset="75%" stop-color="#e9a8c8"/>
+                    <stop offset="100%" stop-color="#a9507d"/>
+                </radialGradient>
+
+                <linearGradient id="leafGradient"
+                    x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#a0b96a"/>
+                    <stop offset=".5" stop-color="#367641"/>
+                    <stop offset="1" stop-color="#123d2c"/>
+                </linearGradient>
+
+                <linearGradient id="stemGradient"
+                    x1="0" y1="0" x2="1" y2="0">
+                    <stop stop-color="#244b32"/>
+                    <stop offset=".5" stop-color="#79a65a"/>
+                    <stop offset="1" stop-color="#244b32"/>
+                </linearGradient>
+
+                <filter id="glow">
+                    <feGaussianBlur stdDeviation="7"/>
+                </filter>
+
+            </defs>
+
+            <!-- STEM AND LEAVES -->
+            <g class="flower">
+
+                <path d="M250 220 Q245 350 255 510"
+                    stroke="url(#stemGradient)"
+                    stroke-width="13" fill="none"
+                    stroke-linecap="round"/>
+
+                <path class="leaf"
+                    d="M250 370 Q145 300 105 350
+                       Q160 380 250 370 Z"/>
+
+                <path class="leaf leaf2"
+                    d="M253 410 Q350 320 410 350
+                       Q340 400 253 410 Z"/>
+
+                <path class="leaf leaf3"
+                    d="M250 455 Q155 405 120 445
+                       Q180 470 250 455 Z"/>
+
+                <path class="leaf"
+                    d="M255 485 Q335 425 385 455
+                       Q320 495 255 485 Z"/>
+
+                <!-- FLOWER GLOW -->
+                <ellipse cx="250" cy="165"
+                    rx="130" ry="100"
+                    fill="#ffb4d8"
+                    opacity=".12"
+                    filter="url(#glow)"/>
+
+                <!-- FLOWER PETALS -->
+
+                <g id="petals">
+
+                    <!-- Top petal -->
+                    <path class="petal p1"
+                        d="M250 180
+                           C205 120 180 48 250 12
+                           C320 48 295 120 250 180 Z"/>
+
+                    <!-- Left upper petal -->
+                    <path class="petal p2"
+                        d="M245 175
+                           C170 140 80 95 100 55
+                           C155 55 220 115 245 175 Z"/>
+
+                    <!-- Right upper petal -->
+                    <path class="petal p3"
+                        d="M255 175
+                           C330 140 420 95 400 55
+                           C345 55 280 115 255 175 Z"/>
+
+                    <!-- Left bottom petal -->
+                    <path class="petal p4"
+                        d="M245 175
+                           C185 180 95 200 85 260
+                           C150 290 220 230 245 175 Z"/>
+
+                    <!-- Right bottom petal -->
+                    <path class="petal p5"
+                        d="M255 175
+                           C315 180 405 200 415 260
+                           C350 290 280 230 255 175 Z"/>
+
+                    <!-- Lower central petal -->
+                    <path class="petal p6"
+                        d="M250 180
+                           C205 210 185 280 250 315
+                           C315 280 295 210 250 180 Z"/>
+
+                </g>
+
+                <!-- PETAL DETAILS -->
+                <g opacity=".8">
+                    <path d="M250 20 Q250 95 250 165"
+                        stroke="#d48aaf" stroke-width="2" fill="none"/>
+                    <path d="M105 60 Q175 110 245 170"
+                        stroke="#d48aaf" stroke-width="1.5" fill="none"/>
+                    <path d="M395 60 Q325 110 255 170"
+                        stroke="#d48aaf" stroke-width="1.5" fill="none"/>
+                    <path d="M90 255 Q170 220 245 180"
+                        stroke="#d48aaf" stroke-width="1.5" fill="none"/>
+                    <path d="M410 255 Q330 220 255 180"
+                        stroke="#d48aaf" stroke-width="1.5" fill="none"/>
+                </g>
+
+                <!-- PINK SPOTS -->
+                <g>
+                    <circle class="spot" cx="220" cy="145" r="3"/>
+                    <circle class="spot" cx="235" cy="155" r="3"/>
+                    <circle class="spot" cx="265" cy="145" r="3"/>
+                    <circle class="spot" cx="280" cy="155" r="3"/>
+                    <circle class="spot" cx="170" cy="155" r="3"/>
+                    <circle class="spot" cx="330" cy="155" r="3"/>
+                    <circle class="spot" cx="200" cy="190" r="3"/>
+                    <circle class="spot" cx="300" cy="190" r="3"/>
+                </g>
+
+                <!-- CENTER -->
+                <circle class="center" cx="250" cy="180" r="9"/>
+
+                <!-- STAMENS -->
+                <g class="stamen">
+                    <path d="M250 180 Q210 100 190 90"/>
+                    <path d="M250 180 Q230 80 225 65"/>
+                    <path d="M250 180 Q270 80 275 65"/>
+                    <path d="M250 180 Q290 100 310 90"/>
+                    <path d="M250 180 Q180 150 155 145"/>
+                    <path d="M250 180 Q320 150 345 145"/>
+                </g>
+
+                <g class="pollen">
+                    <ellipse cx="190" cy="90" rx="8" ry="4"/>
+                    <ellipse cx="225" cy="65" rx="8" ry="4"/>
+                    <ellipse cx="275" cy="65" rx="8" ry="4"/>
+                    <ellipse cx="310" cy="90" rx="8" ry="4"/>
+                    <ellipse cx="155" cy="145" rx="8" ry="4"/>
+                    <ellipse cx="345" cy="145" rx="8" ry="4"/>
+                </g>
+
+            </g>
+
+            <!-- FLOATING SPARKLES -->
+            <g>
+                <circle class="sparkle" cx="80" cy="130" r="3"/>
+                <circle class="sparkle" cx="420" cy="180" r="4"/>
+                <circle class="sparkle" cx="100" cy="300" r="2"/>
+                <circle class="sparkle" cx="390" cy="320" r="3"/>
+                <circle class="sparkle" cx="350" cy="80" r="2"/>
+                <circle class="sparkle" cx="150" cy="50" r="3"/>
+            </g>
+
+        </svg>
+
+    </div>
+
+</div>
+
+<script>
+let playing = true;
+
+function toggleAnimation() {
+
+    const main = document.getElementById("main");
+    const button = document.getElementById("toggle");
+
+    playing = !playing;
+
+    if (playing) {
+        main.classList.remove("paused");
+        button.innerHTML = "❚❚ PAUSE ANIMATION";
+    } else {
+        main.classList.add("paused");
+        button.innerHTML = "▶ PLAY ANIMATION";
+    }
+}
+</script>
+
+</body>
+</html>
+s
